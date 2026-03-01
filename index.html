@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduteca: Gráficos y Medidas Estadísticas</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f7ff 0%, #e1eef9 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .eduteca-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #003366, #1a4d8c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header h1 i {
+            background: #f9c400;
+            color: #003366;
+            padding: 0.5rem;
+            border-radius: 50%;
+            font-size: 2rem;
+            box-shadow: 0 8px 16px rgba(0,51,102,0.15);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #1e3a5f;
+            max-width: 800px;
+            margin: 1rem auto 0;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .categoria {
+            margin-bottom: 3.5rem;
+        }
+
+        .categoria-titulo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #003366;
+            border-left: 6px solid #f9c400;
+            padding-left: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .categoria-titulo i {
+            background: #003366;
+            color: #f9c400;
+            padding: 0.5rem;
+            border-radius: 16px;
+            font-size: 1.6rem;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem 1.8rem;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -8px rgba(0, 51, 102, 0.15);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 24px 36px -12px rgba(0, 51, 102, 0.3);
+            border-color: #f9c400;
+        }
+
+        .thumbnail {
+            background: linear-gradient(145deg, #1e3a5f, #0f2b4a);
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .thumbnail i {
+            font-size: 4rem;
+            color: rgba(249, 196, 0, 0.6);
+            transition: 0.3s;
+        }
+
+        .video-card:hover .thumbnail i {
+            color: #f9c400;
+            transform: scale(1.1);
+        }
+
+        .thumbnail .duration-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card-content {
+            padding: 1.2rem 1rem 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #003366;
+            margin-bottom: 0.4rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            color: #4a6f8c;
+            margin: 0.5rem 0 0.6rem;
+        }
+
+        .card-meta i {
+            width: 16px;
+            color: #f9c400;
+        }
+
+        .channel {
+            font-weight: 600;
+            background: #eef3f8;
+            padding: 4px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            align-self: flex-start;
+        }
+
+        .preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,51,102,0.95) 0%, rgba(0,51,102,0.8) 100%);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            color: white;
+            text-align: center;
+            border-radius: 28px;
+            pointer-events: none;
+        }
+
+        .video-card:hover .preview-overlay {
+            opacity: 1;
+        }
+
+        .preview-overlay i {
+            font-size: 3rem;
+            color: #f9c400;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .preview-overlay p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            opacity: 0.9;
+            max-width: 90%;
+            margin-bottom: 1rem;
+        }
+
+        .preview-overlay .preview-link {
+            background: #f9c400;
+            color: #003366;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            pointer-events: auto;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .preview-overlay .preview-link:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Modal para reproducción de video */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-contenido {
+            background: #0a1a2a;
+            border-radius: 32px;
+            width: 90%;
+            max-width: 900px;
+            padding: 1.5rem;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+            border: 1px solid #f9c40040;
+            animation: modalAparece 0.3s ease;
+        }
+
+        @keyframes modalAparece {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f9c400;
+        }
+
+        .cerrar-modal {
+            background: none;
+            border: none;
+            color: #f9c400;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 0.5rem;
+        }
+
+        .cerrar-modal:hover {
+            color: white;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 24px;
+            background: black;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: #2c577a;
+            font-size: 0.9rem;
+            border-top: 1px dashed rgba(0,51,102,0.2);
+            padding-top: 2rem;
+        }
+        .footer i { color: #f37021; }
+
+        @media (max-width: 720px) {
+            .header h1 { font-size: 2.2rem; }
+            .categoria-titulo { font-size: 1.7rem; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .header h1 { font-size: 1.8rem; }
+            .categoria-titulo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="eduteca-container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-chart-pie"></i> Gráficos y Medidas Estadísticas
+            </h1>
+            <p><i class="fas fa-play-circle" style="color:#f37021;"></i> 11 videos · Haz clic para reproducir</p>
+        </div>
+
+        <!-- Categoría: Gráficos estadísticos -->
+        <section class="categoria">
+            <div class="categoria-titulo"><i class="fas fa-chart-bar"></i> Gráficos estadísticos</div>
+            <div class="videos-grid" id="cat-graficos"></div>
+        </section>
+
+        <!-- Categoría: Medidas de tendencia central -->
+        <section class="categoria">
+            <div class="categoria-titulo"><i class="fas fa-chart-line"></i> Medidas de tendencia central</div>
+            <div class="videos-grid" id="cat-central"></div>
+        </section>
+
+        <!-- Categoría: Medidas de posición -->
+        <section class="categoria">
+            <div class="categoria-titulo"><i class="fas fa-layer-group"></i> Medidas de posición (cuartiles, percentiles)</div>
+            <div class="videos-grid" id="cat-posicion"></div>
+        </section>
+
+        <div class="footer">
+            <i class="fas fa-heart"></i> Material didáctico · Videos seleccionados de YouTube
+        </div>
+    </div>
+
+    <!-- Modal de video -->
+    <div id="videoModal" class="modal">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2 id="modal-titulo">Cargando...</h2>
+                <button class="cerrar-modal" id="cerrarModalBtn">&times;</button>
+            </div>
+            <div class="video-wrapper" id="video-wrapper"></div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos con los 11 videos proporcionados
+        const videos = [
+            // GRÁFICOS (5 videos)
+            {
+                id: 1,
+                cat: 'graficos',
+                titulo: 'Tipos de gráficos estadísticos',
+                canal: 'YouTube',
+                duracion: '8:30',
+                desc: 'Introducción a los diferentes tipos de gráficos y cuándo usarlos.',
+                icon: 'fa-chart-simple',
+                videoId: '9G4HPNVA5w4'
+            },
+            {
+                id: 2,
+                cat: 'graficos',
+                titulo: 'Gráfico de barras',
+                canal: 'YouTube',
+                duracion: '7:45',
+                desc: 'Construcción e interpretación de gráficos de barras.',
+                icon: 'fa-chart-bar',
+                videoId: 'fgjTyxXifMo'
+            },
+            {
+                id: 3,
+                cat: 'graficos',
+                titulo: 'Histograma',
+                canal: 'YouTube',
+                duracion: '9:20',
+                desc: 'Diferencia con gráfico de barras y cómo construirlo.',
+                icon: 'fa-chart-column',
+                videoId: '-VZ4x_rLCHE'
+            },
+            {
+                id: 4,
+                cat: 'graficos',
+                titulo: 'Excel y gráficos estadísticos',
+                canal: 'YouTube',
+                duracion: '11:10',
+                desc: 'Tutorial para crear gráficos en Excel paso a paso.',
+                icon: 'fa-file-excel',
+                videoId: 'uZ3Q6Nth7-E'
+            },
+            {
+                id: 5,
+                cat: 'graficos',
+                titulo: 'Gráfico circular (de pastel)',
+                canal: 'YouTube',
+                duracion: '6:55',
+                desc: 'Cómo hacer e interpretar gráficos circulares.',
+                icon: 'fa-chart-pie',
+                videoId: 'uS5SJ9q4AG8'
+            },
+            // MEDIDAS DE TENDENCIA CENTRAL (3 videos)
+            {
+                id: 6,
+                cat: 'central',
+                titulo: 'Media, mediana y moda (datos no agrupados)',
+                canal: 'Matemáticas profe Alex',
+                duracion: '12:30',
+                desc: 'Cálculo e interpretación para datos sin agrupar.',
+                icon: 'fa-calculator',
+                videoId: 'dfxCsCZ1c3A'
+            },
+            {
+                id: 7,
+                cat: 'central',
+                titulo: 'Media, mediana y moda (datos agrupados)',
+                canal: 'Matemáticas profe Alex',
+                duracion: '14:45',
+                desc: 'Procedimiento completo con tabla de frecuencias.',
+                icon: 'fa-table',
+                videoId: 'leotQ32xZQ0'
+            },
+            {
+                id: 8,
+                cat: 'central',
+                titulo: 'Ejemplo de medidas de tendencia central',
+                canal: 'YouTube',
+                duracion: '9:15',
+                desc: 'Ejercicio práctico paso a paso.',
+                icon: 'fa-pen-to-square',
+                videoId: '5bZXpfxwHqk'
+            },
+            // MEDIDAS DE POSICIÓN (3 videos)
+            {
+                id: 9,
+                cat: 'posicion',
+                titulo: 'Cuartiles, deciles y percentiles (datos agrupados)',
+                canal: 'YouTube',
+                duracion: '13:20',
+                desc: 'Introducción y fórmulas para datos en intervalos.',
+                icon: 'fa-layer-group',
+                videoId: 'eGLTeMtiYqs'
+            },
+            {
+                id: 10,
+                cat: 'posicion',
+                titulo: 'Medidas de posición (datos no agrupados)',
+                canal: 'YouTube',
+                duracion: '10:05',
+                desc: 'Cálculo de cuartiles, deciles y percentiles.',
+                icon: 'fa-chart-line',
+                videoId: 'cMb0OU7IrHE'
+            },
+            {
+                id: 11,
+                cat: 'posicion',
+                titulo: 'Medidas de posición con Excel',
+                canal: 'YouTube',
+                duracion: '11:50',
+                desc: 'Uso de funciones de Excel para percentiles y cuartiles.',
+                icon: 'fa-file-excel',
+                videoId: 'PRH1wJ0cyEg'
+            }
+        ];
+
+        // Elementos del DOM
+        const modal = document.getElementById('videoModal');
+        const modalTitulo = document.getElementById('modal-titulo');
+        const videoWrapper = document.getElementById('video-wrapper');
+        const cerrarModal = document.getElementById('cerrarModalBtn');
+
+        // Funciones del modal
+        function abrirVideo(video) {
+            modalTitulo.textContent = video.titulo;
+            videoWrapper.innerHTML = `
+                <iframe src="https://www.youtube.com/embed/${video.videoId}?autoplay=1" 
+                        title="${video.titulo}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function cerrarVideo() {
+            modal.style.display = 'none';
+            videoWrapper.innerHTML = '';
+        }
+
+        cerrarModal.addEventListener('click', cerrarVideo);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) cerrarVideo();
+        });
+
+        // Función para generar HTML de tarjeta
+        function generarTarjeta(video) {
+            return `
+                <div class="video-card" data-id="${video.id}">
+                    <div class="thumbnail">
+                        <i class="fas ${video.icon}"></i>
+                        <span class="duration-badge">${video.duracion}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${video.titulo}</h3>
+                        <span class="channel"><i class="fas fa-user"></i> ${video.canal}</span>
+                        <div class="card-meta">
+                            <span><i class="fas fa-clock"></i> ${video.duracion}</span>
+                        </div>
+                    </div>
+                    <div class="preview-overlay">
+                        <i class="fas ${video.icon}"></i>
+                        <p><strong>${video.canal}</strong> · ${video.duracion}</p>
+                        <p style="font-size:0.85rem;">${video.desc}</p>
+                        <span class="preview-link">
+                            <i class="fas fa-play"></i> Reproducir
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Renderizado
+        document.addEventListener('DOMContentLoaded', () => {
+            const contenedores = {
+                graficos: document.getElementById('cat-graficos'),
+                central: document.getElementById('cat-central'),
+                posicion: document.getElementById('cat-posicion')
+            };
+
+            videos.forEach(video => {
+                const html = generarTarjeta(video);
+                contenedores[video.cat].innerHTML += html;
+            });
+
+            // Eventos de clic en tarjetas
+            document.querySelectorAll('.video-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.preview-link')) {
+                        e.preventDefault();
+                    }
+                    const id = card.dataset.id;
+                    const video = videos.find(v => v.id == id);
+                    if (video) abrirVideo(video);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
